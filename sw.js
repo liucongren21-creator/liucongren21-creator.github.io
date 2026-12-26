@@ -1,5 +1,5 @@
-/* 题升 · Service Worker：离线可用 + 版本更新自动跟进 */
-const VERSION = 'v1.8.0';
+/* 做题啦 · Service Worker：离线可用 + 版本更新自动跟进 */
+const VERSION = 'v2.0.0';
 const CACHE = 'tisheng-' + VERSION;
 const CORE = [
   './',
