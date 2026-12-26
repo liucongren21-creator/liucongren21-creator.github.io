@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "题升 · 山东事业编 A 类刷题",
-  "short_name": "题升",
+  "name": "做题啦 · 山东事业编 A 类刷题",
+  "short_name": "做题啦",
   "description": "山东省事业编 A 类刷题 App：职测 40000 题 + 综应 3000 题，错题精讲、全真模考、离线可用。",
   "lang": "zh-CN",
   "dir": "ltr",
@@ -10,8 +10,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#F8F1E7",
-  "theme_color": "#B01F22",
+  "background_color": "#F3F6FE",
+  "theme_color": "#4E5BF0",
   "categories": ["education", "productivity"],
   "icons": [
     {
