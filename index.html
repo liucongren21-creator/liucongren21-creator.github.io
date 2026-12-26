@@ -4,7 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#B01F22">
-<title>题升 · 山东事业编 A 类刷题原型</title>
+<title>题升 · 山东事业编 A 类刷题</title>
+<meta name="description" content="山东省事业编 A 类刷题 App：职测 40000 题 + 综应 3000 题，错题精讲、全真模考、离线可用。">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="题升">
+<meta name="application-name" content="题升">
 <style>
 :root{
   --bg:#F8F1E7; --surface:#FFFDF8; --ink:#2B1D18; --muted:#8A7565; --line:#EADFCB;
@@ -693,6 +703,38 @@ svg{display:block;}
 .subject-ico{box-shadow:0 8px 16px rgba(176,31,34,.25);}
 .avatar{box-shadow:0 8px 18px rgba(176,31,34,.26);}
 .hero-card .hero-progress i{background:linear-gradient(90deg,#F4C56C,#FBE2A6);}
+/* ===== PWA：独立 App 模式与安装卡片 ===== */
+/* 安装引导卡片（注入首页顶部） */
+.install-card{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FFF8EC,#FBF0DA);border:1px solid #E9D9BF;border-radius:18px;padding:10px 11px;margin:2px 0 12px;box-shadow:var(--shadow);}
+.install-card img{width:40px;height:40px;border-radius:11px;flex:none;box-shadow:0 6px 14px rgba(176,31,34,.22);}
+.install-card .ic-txt{flex:1;min-width:0;}
+.install-card .ic-txt b{display:block;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:.2px;}
+.install-card .ic-txt span{display:block;font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:2px;}
+.install-card .ic-btn{flex:none;height:31px;padding:0 12px;border-radius:999px;background:var(--primary);color:#FFF6E6;font-size:11.5px;font-weight:800;box-shadow:0 6px 14px rgba(176,31,34,.22);white-space:nowrap;}
+.install-card .ic-x{flex:none;width:22px;height:22px;border-radius:50%;color:#A6937F;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;margin-left:-4px;}
+/* 独立窗口（从桌面图标启动）：隐藏演示用侧栏与假状态栏，全屏铺满 + 安全区 */
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui){
+  .hero-copy{display:none !important;}
+  .stage{padding:0;gap:0;display:flex;align-items:stretch;justify-content:center;min-height:100vh;min-height:100dvh;background:var(--bg);}
+  .phone{width:100%;max-width:560px;height:100vh;height:100dvh;min-height:0;border-radius:0;box-shadow:none;margin:0;}
+  .statusbar{display:none;}
+  .screen{padding-top:calc(16px + env(safe-area-inset-top,0px));}
+  .quiz-head{padding-top:calc(12px + env(safe-area-inset-top,0px));}
+  .result-head{padding-top:calc(14px + env(safe-area-inset-top,0px));}
+  .tabbar{height:auto;min-height:64px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px));}
+  .quiz-foot,.result-foot,.sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+  .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px));}
+}
+html.pwa-standalone .hero-copy{display:none !important;}
+html.pwa-standalone .stage{padding:0;gap:0;display:flex;align-items:stretch;justify-content:center;min-height:100vh;min-height:100dvh;background:var(--bg);}
+html.pwa-standalone .phone{width:100%;max-width:560px;height:100vh;height:100dvh;min-height:0;border-radius:0;box-shadow:none;margin:0;}
+html.pwa-standalone .statusbar{display:none;}
+html.pwa-standalone .screen{padding-top:calc(16px + env(safe-area-inset-top,0px));}
+html.pwa-standalone .quiz-head{padding-top:calc(12px + env(safe-area-inset-top,0px));}
+html.pwa-standalone .result-head{padding-top:calc(14px + env(safe-area-inset-top,0px));}
+html.pwa-standalone .tabbar{height:auto;min-height:64px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px));}
+html.pwa-standalone .quiz-foot,html.pwa-standalone .result-foot,html.pwa-standalone .sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+html.pwa-standalone .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px));}
 </style>
 </head>
 <body>
@@ -7186,7 +7228,7 @@ function renderMe(){
     '</button>' +
   '</div>';
 
-  html += '<div class="about-line">题升 TiSheng · 山东事业编 A 类刷题原型 V1.7<br>数据仅保存在本机浏览器，不会上传任何服务器</div>';
+  html += '<div class="about-line">题升 TiSheng · 山东事业编 A 类刷题 App V1.8<br>可安装到桌面离线使用 · 数据仅保存在本机浏览器，不会上传任何服务器</div>';
   return html;
 }
 function editNickname(){
@@ -8070,6 +8112,134 @@ function closeResultAndGo(){
   const now = new Date();
   document.getElementById('statusTime').textContent = now.getHours() + ':' + pad2(now.getMinutes());
   showTab('home');
+})();
+</script>
+<script>
+/* ===== PWA：Service Worker + 安装卡片 ===== */
+(function(){
+  var docEl = document.documentElement;
+  var standalone = false;
+  try {
+    standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  } catch(e){}
+  if(standalone) docEl.classList.add('pwa-standalone');
+
+  /* --- Service Worker：离线缓存 + 新版本自动生效 --- */
+  try {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      var hadCtl = !!navigator.serviceWorker.controller;
+      var reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function(){
+        if(!hadCtl || reloading) return;
+        reloading = true;
+        setTimeout(function(){ location.reload(); }, 80);
+      });
+      window.addEventListener('load', function(){
+        navigator.serviceWorker.register('./sw.js').then(function(reg){
+          try { reg.update(); } catch(e){}
+        }).catch(function(){});
+      });
+    }
+  } catch(e){}
+
+  /* --- 安装到桌面卡片（仅首页展示；Chrome/Edge 可一键安装，iOS 给分享指引） --- */
+  var DISMISS_KEY = 'tisheng_install_hint_v1';
+  var deferredPrompt = null;
+  function isIOS(){
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function isWeChat(){ return /micromessenger/i.test(navigator.userAgent); }
+  function dismissed(){
+    try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch(e){ return false; }
+  }
+  function markDismissed(){
+    try { localStorage.setItem(DISMISS_KEY, '1'); } catch(e){}
+  }
+  function removeInstallCard(){
+    var el = document.getElementById('pwaInstallCard');
+    if(el && el.parentNode) el.parentNode.removeChild(el);
+  }
+  function buildInstallCard(mode){
+    var card = document.createElement('div');
+    card.className = 'install-card';
+    card.id = 'pwaInstallCard';
+    card.setAttribute('data-mode', mode);
+
+    var img = document.createElement('img');
+    img.src = './icons/icon-192.png';
+    img.alt = '题升 App 图标';
+    img.onerror = function(){ img.style.display = 'none'; };
+
+    var txt = document.createElement('div');
+    txt.className = 'ic-txt';
+    var b = document.createElement('b');
+    var sp = document.createElement('span');
+    if(mode === 'prompt'){
+      b.textContent = '安装「题升」到手机桌面';
+      sp.textContent = '独立 App 图标 · 全屏无地址栏 · 断网也能刷题';
+      var btn = document.createElement('button');
+      btn.className = 'ic-btn';
+      btn.textContent = '立即安装';
+      btn.onclick = function(){
+        var dp = deferredPrompt;
+        deferredPrompt = null;
+        if(!dp) { removeInstallCard(); return; }
+        try {
+          dp.prompt();
+          if(dp.userChoice && dp.userChoice.then){
+            dp.userChoice.then(function(res){
+              if(res && res.outcome === 'accepted') markDismissed();
+              removeInstallCard();
+            }).catch(function(){ removeInstallCard(); });
+          } else { removeInstallCard(); }
+        } catch(e){ removeInstallCard(); }
+      };
+      txt.appendChild(b); txt.appendChild(sp);
+      card.appendChild(img); card.appendChild(txt); card.appendChild(btn);
+    } else {
+      b.textContent = '把「题升」装到桌面';
+      sp.textContent = '点底部「分享」→「添加到主屏幕」，全屏当 App 用';
+      var ok = document.createElement('button');
+      ok.className = 'ic-btn';
+      ok.textContent = '知道了';
+      ok.onclick = function(){ markDismissed(); removeInstallCard(); };
+      txt.appendChild(b); txt.appendChild(sp);
+      card.appendChild(img); card.appendChild(txt); card.appendChild(ok);
+    }
+
+    var x = document.createElement('button');
+    x.className = 'ic-x';
+    x.setAttribute('aria-label', '关闭');
+    x.textContent = '×';
+    x.onclick = function(){ markDismissed(); removeInstallCard(); };
+    card.appendChild(x);
+    return card;
+  }
+  function syncInstallCard(){
+    var host = document.getElementById('screen-home');
+    if(!host || standalone || dismissed() || isWeChat()){ removeInstallCard(); return; }
+    var mode = deferredPrompt ? 'prompt' : (isIOS() ? 'ios' : '');
+    if(!mode){ removeInstallCard(); return; }
+    var cur = document.getElementById('pwaInstallCard');
+    if(cur && cur.getAttribute('data-mode') === mode && cur.parentNode === host) return;
+    if(cur) cur.parentNode && cur.parentNode.removeChild(cur);
+    host.insertBefore(buildInstallCard(mode), host.firstChild);
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    syncInstallCard();
+  });
+  window.addEventListener('appinstalled', function(){
+    markDismissed();
+    deferredPrompt = null;
+    removeInstallCard();
+  });
+  var home = document.getElementById('screen-home');
+  if(home && window.MutationObserver){
+    new MutationObserver(function(){ syncInstallCard(); }).observe(home, { childList: true });
+  }
+  setTimeout(syncInstallCard, 900);
 })();
 </script>
 </body>
